@@ -1,0 +1,25 @@
+#include<stdio.h>
+#include<unistd.h>
+#include <sys/wait.h>
+
+int main()
+{
+    pid_t pid=fork();
+    if(pid<0)
+    {
+        printf("Fork Failed");
+    }
+    else if(pid==0)
+    {
+        printf("Child process with process ID- %d started\n", getpid());
+        sleep(2);
+        printf("Child process over!\n");
+    }
+    else
+    {
+        printf("Parent process with process ID - %d waiting for child process to finish \n", getpid());
+        wait(NULL);
+        printf("Child with process ID - %d finished and Parent with process ID- %d starts\n", pid, getpid());
+    }
+    return 0;
+}

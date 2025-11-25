@@ -1,0 +1,13 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <stdlib.h>
+
+int main() 
+{
+    printf("Original process: PID = %d\n", getpid());
+    fork();
+    fork();
+    fork();
+    printf("Process PID = %d\nParent PID = %d\n", getpid(), getppid());
+    return 0;
+}

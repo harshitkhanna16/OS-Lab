@@ -1,0 +1,33 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<unistd.h>
+#include<sys/wait.h>
+
+int main()
+{
+    int i=0,n=0,fact=1;
+    printf("enter n");
+    scanf("%d",&n);
+    pid_t pid=fork();
+    if(pid<0)
+    {
+        printf("error\n");
+    }
+    else if(pid==0)
+    {
+        printf("child pid- %d\n", getpid());
+        while(n>0)
+        {
+            fact=fact*n;
+            n--;
+        }
+        printf("%d\n", fact);
+    }
+    else
+    {
+        printf("parent pid-%d\n", getpid());
+        wait(0);
+        printf("factorial printed\n");
+    }
+    return 0;
+}

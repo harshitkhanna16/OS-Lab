@@ -1,0 +1,40 @@
+# include<stdio.h>
+#include<unistd.h>
+
+int main()
+{
+    int p1[2], p2[2];
+    char msgChild[] = "Hello from child";
+    char msgParent[] = "Hello from parent";
+    char buffer[50];
+    
+    pipe(p1);
+    pipe(p2);
+    
+    if(fork()==0)
+    {
+        close(p2[0]);
+        close(p1[1]);
+        
+        read(p1[0], buffer, sizeof(buffer));
+        printf("Child reads- %s \n", buffer);
+        write(p2[1], msgChild, sizeof(msgChild));
+        
+        close(p1[0]);
+        close(p2[1]);
+    }
+    else
+    {
+        close(p1[0]);
+        close(p2[1]);
+        
+        write(p1[1], msgParent, sizeof(msgParent));
+        read(p2[0], buffer, sizeof(buffer));
+        printf("Parent reads- %s \n", buffer);
+        
+        close(p1[1]);
+        close(p2[0]);
+        
+    }
+    return 0;
+}

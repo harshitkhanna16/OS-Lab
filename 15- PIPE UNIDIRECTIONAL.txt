@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <unistd.h>
+
+int main()
+{
+    int fd[2];
+    char msg[] = "Hello from Parent";
+    char buffer[50];
+
+    pipe(fd);
+
+    if (fork() == 0)
+    {
+        read(fd[0], buffer, sizeof(buffer));
+        printf("Child got: %s\n", buffer);
+    }
+    else
+    {
+        write(fd[1], msg, sizeof(msg));
+    }
+
+    return 0;
+}

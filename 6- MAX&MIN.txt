@@ -1,0 +1,47 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<unistd.h>
+#include<sys/wait.h>
+
+int main()
+{
+    int i=0,min=10000,max=-10000,n=0;
+    printf("enter size");
+    scanf("%d", &n);
+    int arr[n];
+    for(i=0;i<n;i++)
+    {
+        printf("enter %d element", i+1);
+        scanf("%d", &arr[i]);
+    }
+    pid_t pid=fork();
+    if(pid<0)
+    {
+        printf("ERROR");
+    }
+    else if(pid==0)
+    {
+        printf("child process with pid-%d\n", getpid());
+        for(i=0;i<n;i++)
+        {
+            if(min>arr[i])
+            {
+                min=arr[i];
+            }
+        }
+        printf("thge minimum element in the array is-%d", min);
+    }
+    else
+    {
+        printf("the parent pid is-%d\n", getpid());
+        for(i=0;i<n;i++)
+        {
+            if(max<arr[i])
+            {
+                max=arr[i];
+            }
+        }
+        printf("the maximum element in the array is %d\n", max);
+    }
+    return 0;
+}

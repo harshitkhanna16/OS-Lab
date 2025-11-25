@@ -1,0 +1,24 @@
+#include<stdio.h>
+#include<unistd.h>
+#include<sys/wait.h>
+
+int main()
+{
+    pid_t pid=fork();
+    if(pid<0)
+    {
+        printf("Fork Failed");
+    }
+    else if(pid==0)
+    {
+        sleep(2);
+        printf("Child with process ID- %d starts\n", getpid());
+        printf("Parent with Process ID- %d exited\n", getppid());
+    }
+    else
+    {
+        printf("Parent with process ID- %d exiting now\n", getpid());
+        exit(0);
+    }
+    return 0;
+}

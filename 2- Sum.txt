@@ -1,0 +1,40 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<unistd.h>
+
+int main()
+{
+    int sumEven=0,sumOdd=0;
+    int i=0,n=0;
+    
+    pid_t pid = fork();
+    if(pid < 0)
+    {
+        printf("Fork Failed");
+    }
+    else if(pid == 0)
+    {
+        printf("This is a Child with Process ID- %d\n", getpid());
+        for(i=0;i<n;i++)
+        {
+            if(i%2!=0)
+            {
+                sumOdd += i;
+            }
+        }
+        printf("Sum of Odd numbers is- %d\n", sumOdd);
+    }
+    else
+    {
+        printf("This is a Parent with the Process ID- %d\n", getpid());
+        for(i=0;i<n;i++)
+        {
+            if(i%2==0)
+            {
+                sumEven += i;
+            }
+        }
+        printf("The sum of even numbers is- %d\n", sumEven);
+    }
+    return 0;
+}
